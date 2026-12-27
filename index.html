@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Online Student Registration Form</h1>
+    <p>Multi-Step Form &mdash; HTML, CSS, JavaScript, jQuery &amp; PHP</p>
+  </header>
+
+  <main class="container">
+    <section class="form-card">
+      <!-- Progress bar and step labels -->
+      <div class="progress-section" aria-label="Form Progress">
+        <p class="progress-text" id="progressText">Step 1 of 4: Personal Details</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <ol class="step-indicators">
+          <li class="step-item active" data-step="1">
+            <span class="step-circle">1</span>
+            <span class="step-label">Personal</span>
+          </li>
+          <li class="step-item" data-step="2">
+            <span class="step-circle">2</span>
+            <span class="step-label">Academic</span>
+          </li>
+          <li class="step-item" data-step="3">
+            <span class="step-circle">3</span>
+            <span class="step-label">Address</span>
+          </li>
+          <li class="step-item" data-step="4">
+            <span class="step-circle">4</span>
+            <span class="step-label">Review</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Single form holds all phases so entered values stay intact -->
+      <form id="registrationForm" action="submit.php" method="POST" novalidate>
+
+        <!-- Phase 1: Personal Details -->
+        <div class="form-step active" data-step="1">
+          <h2>Phase 1: Personal Details</h2>
+          <p class="form-note">Fields marked with <span class="required">*</span> are required.</p>
+
+          <div class="form-group">
+            <label for="name">Full Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Enter student full name">
+            <span class="error-msg" id="nameError"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="example@domain.com">
+              <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10">
+              <span class="error-msg" id="phoneError"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dob">Date of Birth <span class="required">*</span></label>
+              <input type="date" id="dob" name="dob">
+              <span class="error-msg" id="dobError"></span>
+            </div>
+
+            <div class="form-group">
+              <span class="group-label">Gender <span class="required">*</span></span>
+              <div class="radio-group">
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+              </div>
+              <span class="error-msg" id="genderError"></span>
+            </div>
+          </div>
+
+          <div class="btn-group btn-end">
+            <button type="button" class="btn next-btn" data-next="2">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Phase 2: Academic Details -->
+        <div class="form-step" data-step="2">
+          <h2>Phase 2: Academic Details</h2>
+          <p class="form-note">Enter your university seat number, branch, and current semester.</p>
+
+          <div class="form-group">
+            <label for="usn">USN <span class="required">*</span></label>
+            <input type="text" id="usn" name="usn" placeholder="e.g., 1XX23CS001" maxlength="10">
+            <small class="hint">10-character USN (digit + 2 letters + 2 digits + 2 letters + 3 digits).</small>
+            <span class="error-msg" id="usnError"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="branch">Branch <span class="required">*</span></label>
+              <select id="branch" name="branch">
+                <option value="">-- Select Branch --</option>
+                <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                <option value="ISE">Information Science &amp; Engineering (ISE)</option>
+                <option value="ECE">Electronics &amp; Communication (ECE)</option>
+                <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                <option value="ME">Mechanical Engineering (ME)</option>
+                <option value="CV">Civil Engineering (CV)</option>
+                <option value="AI & ML">AI &amp; Machine Learning</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="error-msg" id="branchError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="semester">Semester <span class="required">*</span></label>
+              <select id="semester" name="semester">
+                <option value="">-- Select Semester --</option>
+                <option value="1">1st Semester</option>
+                <option value="2">2nd Semester</option>
+                <option value="3">3rd Semester</option>
+                <option value="4">4th Semester</option>
+                <option value="5">5th Semester</option>
+                <option value="6">6th Semester</option>
+                <option value="7">7th Semester</option>
+                <option value="8">8th Semester</option>
+              </select>
+              <span class="error-msg" id="semesterError"></span>
+            </div>
+          </div>
+
+          <div class="btn-group btn-between">
+            <button type="button" class="btn btn-secondary prev-btn" data-prev="1">&larr; Back</button>
+            <button type="button" class="btn next-btn" data-next="3">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Phase 3: Address Details -->
+        <div class="form-step" data-step="3">
+          <h2>Phase 3: Address Details</h2>
+          <p class="form-note">Provide your current residential address details.</p>
+
+          <div class="form-group">
+            <label for="address">Street / Area Address <span class="required">*</span></label>
+            <textarea id="address" name="address" rows="3" placeholder="House no., street name, locality"></textarea>
+            <span class="error-msg" id="addressError"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City <span class="required">*</span></label>
+              <input type="text" id="city" name="city" placeholder="Enter city">
+              <span class="error-msg" id="cityError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="state">State <span class="required">*</span></label>
+              <input type="text" id="state" name="state" placeholder="Enter state">
+              <span class="error-msg" id="stateError"></span>
+            </div>
+          </div>
+
+          <div class="form-group half-width">
+            <label for="pincode">PIN Code <span class="required">*</span></label>
+            <input type="text" id="pincode" name="pincode" placeholder="6-digit PIN code" maxlength="6">
+            <span class="error-msg" id="pincodeError"></span>
+          </div>
+
+          <div class="btn-group btn-between">
+            <button type="button" class="btn btn-secondary prev-btn" data-prev="2">&larr; Back</button>
+            <button type="button" class="btn next-btn" data-next="4">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Final Phase: Review and Submit -->
+        <div class="form-step" data-step="4">
+          <h2>Final Phase: Review and Submit</h2>
+          <p class="form-note">Please check all entered details below before submitting.</p>
+
+          <div class="table-wrapper">
+            <table class="result-table">
+              <tbody>
+                <tr class="section-row">
+                  <th colspan="2">Personal Details</th>
+                </tr>
+                <tr>
+                  <th>Full Name</th>
+                  <td id="reviewName"></td>
+                </tr>
+                <tr>
+                  <th>Email Address</th>
+                  <td id="reviewEmail"></td>
+                </tr>
+                <tr>
+                  <th>Phone Number</th>
+                  <td id="reviewPhone"></td>
+                </tr>
+                <tr>
+                  <th>Date of Birth</th>
+                  <td id="reviewDob"></td>
+                </tr>
+                <tr>
+                  <th>Gender</th>
+                  <td id="reviewGender"></td>
+                </tr>
+
+                <tr class="section-row">
+                  <th colspan="2">Academic Details</th>
+                </tr>
+                <tr>
+                  <th>USN</th>
+                  <td id="reviewUsn"></td>
+                </tr>
+                <tr>
+                  <th>Branch</th>
+                  <td id="reviewBranch"></td>
+                </tr>
+                <tr>
+                  <th>Semester</th>
+                  <td id="reviewSemester"></td>
+                </tr>
+
+                <tr class="section-row">
+                  <th colspan="2">Address Details</th>
+                </tr>
+                <tr>
+                  <th>Street / Area</th>
+                  <td id="reviewAddress" class="preserve-lines"></td>
+                </tr>
+                <tr>
+                  <th>City</th>
+                  <td id="reviewCity"></td>
+                </tr>
+                <tr>
+                  <th>State</th>
+                  <td id="reviewState"></td>
+                </tr>
+                <tr>
+                  <th>PIN Code</th>
+                  <td id="reviewPincode"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="btn-group btn-between">
+            <button type="button" class="btn btn-secondary prev-btn" data-prev="3">&larr; Back</button>
+            <button type="submit" class="btn btn-submit">Submit Registration</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>&copy; 2026 Student Registration Demo | No Database Used</p>
+  </footer>
+
+  <!-- jQuery CDN followed by our multi-step validation script -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/validate.js"></script>
+</body>
+</html>

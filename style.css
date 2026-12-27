@@ -1,0 +1,390 @@
+/* External stylesheet for Multi-Step Student Registration Form & PHP Summary */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background-color: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-header {
+  background-color: #1e3a5f;
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.page-header h1 {
+  font-size: 1.7rem;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  font-size: 0.95rem;
+  color: #dbeafe;
+}
+
+.container {
+  flex: 1;
+  max-width: 740px;
+  width: 100%;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  padding: 26px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form-card h2 {
+  color: #1e3a5f;
+  font-size: 1.32rem;
+  margin-bottom: 6px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.form-note {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.required {
+  color: #dc2626;
+}
+
+/* Progress bar and step indicators */
+.progress-section {
+  margin-bottom: 24px;
+}
+
+.progress-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.progress-fill {
+  width: 25%;
+  height: 100%;
+  background-color: #2b6cb0;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.step-indicators {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.step-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: #475569;
+  font-weight: 700;
+  margin-bottom: 4px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.step-item.active .step-circle {
+  background-color: #1e3a5f;
+  color: #ffffff;
+}
+
+.step-item.active .step-label {
+  color: #1e3a5f;
+  font-weight: 600;
+}
+
+.step-item.completed .step-circle {
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+.step-item.completed .step-label {
+  color: #0f766e;
+  font-weight: 600;
+}
+
+/* Show only one phase at a time */
+.form-step {
+  display: none;
+}
+
+.form-step.active {
+  display: block;
+}
+
+/* Form layout using Flexbox */
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.half-width {
+  max-width: 50%;
+}
+
+.form-group label,
+.group-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #1e3a5f;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background-color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2b6cb0;
+}
+
+.form-group input.invalid,
+.form-group select.invalid,
+.form-group textarea.invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.radio-group label {
+  font-weight: 400;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.hint {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+.error-msg {
+  display: block;
+  color: #dc2626;
+  font-size: 0.84rem;
+  margin-top: 3px;
+  min-height: 15px;
+}
+
+/* Navigation and action buttons */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn-end {
+  justify-content: flex-end;
+}
+
+.btn-between {
+  justify-content: space-between;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background-color: #1e3a5f;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #2b6cb0;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: #1e3a5f;
+}
+
+.btn-secondary:hover {
+  background-color: #cbd5e1;
+}
+
+.btn-submit {
+  background-color: #0f766e;
+}
+
+.btn-submit:hover {
+  background-color: #0d9488;
+}
+
+/* Result & Error styling for Review table and submit.php */
+.success-banner {
+  background-color: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+  padding: 12px 16px;
+  border-radius: 5px;
+  margin-bottom: 18px;
+}
+
+.error-banner {
+  background-color: #fef2f2;
+  border: 1px solid #dc2626;
+  color: #991b1b;
+  padding: 14px 18px;
+  border-radius: 5px;
+  margin-bottom: 18px;
+}
+
+.error-banner ul {
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 18px;
+}
+
+.result-table th,
+.result-table td {
+  border: 1px solid #cbd5e1;
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.result-table th {
+  width: 34%;
+  background-color: #f1f5f9;
+  color: #1e3a5f;
+  font-weight: 600;
+}
+
+.result-table tr.section-row th {
+  background-color: #1e3a5f;
+  color: #ffffff;
+  font-size: 0.95rem;
+  width: auto;
+}
+
+.result-table tr:nth-child(even) td {
+  background-color: #f8fafc;
+}
+
+.preserve-lines {
+  white-space: pre-line;
+}
+
+.page-footer {
+  background-color: #1e3a5f;
+  color: #e2e8f0;
+  text-align: center;
+  padding: 14px 16px;
+  font-size: 0.88rem;
+  margin-top: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .half-width {
+    max-width: 100%;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .step-label {
+    font-size: 0.78rem;
+  }
+}
+
+/* Hide buttons when printing the confirmation table */
+@media print {
+  .btn-group,
+  .page-footer {
+    display: none;
+  }
+}
